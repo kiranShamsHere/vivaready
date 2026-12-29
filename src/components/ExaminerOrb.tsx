@@ -42,9 +42,9 @@ export default function ExaminerOrb({
             <stop offset="100%" stopColor="#1E1636" stopOpacity="0" />
           </radialGradient>
           <radialGradient id="vrCoreGrad" cx="38%" cy="32%" r="68%">
-            <stop offset="0%" stopColor="#9CE0BF" />
-            <stop offset="48%" stopColor="#3B8C68" />
-            <stop offset="100%" stopColor="#0B221A" />
+            <stop offset="0%" stopColor="#D9CEFF" />
+            <stop offset="48%" stopColor="#7C5CFF" />
+            <stop offset="100%" stopColor="#1E1636" />
           </radialGradient>
           <linearGradient id="vrRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#FF8A70" stopOpacity="0.9" />
