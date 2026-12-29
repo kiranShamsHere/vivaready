@@ -2,6 +2,22 @@ export function isSpeechSynthesisSupported(): boolean {
   return typeof window !== 'undefined' && 'speechSynthesis' in window;
 }
 
+export function getVoicePrefs(): { voice: string; rate: number } {
+  try {
+    return { voice: '', rate: 1, ...JSON.parse(localStorage.getItem('vr-voice') || '{}') };
+  } catch {
+    return { voice: '', rate: 1 };
+  }
+}
+
+export function setVoicePrefs(prefs: { voice: string; rate: number }): void {
+  try {
+    localStorage.setItem('vr-voice', JSON.stringify(prefs));
+  } catch {
+    // storage can be blocked
+  }
+}
+
 export function stopSpeaking(): void {
   if (!isSpeechSynthesisSupported()) return;
   try {
@@ -36,12 +52,14 @@ export function speakText(
   try {
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.rate = options?.rate ?? 0.98;
+    const prefs = getVoicePrefs();
+    utterance.rate = prefs.rate;
     utterance.pitch = options?.pitch ?? 1.0;
     utterance.lang = options?.lang ?? 'en-GB';
 
     const voices = window.speechSynthesis.getVoices();
     const preferred =
+      voices.find((v) => v.voiceURI === prefs.voice) ||
       voices.find((v) => v.lang.toLowerCase().startsWith('en-gb') && v.localService) ||
       voices.find((v) => v.lang.toLowerCase().startsWith('en-')) ||
       voices[0];
@@ -54,7 +72,7 @@ export function speakText(
     window.speechSynthesis.speak(utterance);
 
     // Fallback safety timer in case a browser swallows onend
-    const maxMs = Math.max(3500, Math.min(18000, text.length * 95 + 2200));
+    const maxMs = Math.max(3500, (text.length * 95) / prefs.rate + 4000);
     const safety = window.setTimeout(finish, maxMs);
 
     return () => {
