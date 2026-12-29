@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import ExaminerOrb from '../components/ExaminerOrb';
+import { StepArt, VivaScene } from '../components/Art';
 
 const STEPS = [
   {
@@ -107,17 +107,7 @@ export default function HomePage() {
             </div>
 
             <div className="vr-hero-visual">
-              <div className="vr-hero-orb-box">
-                <ExaminerOrb
-                  state="speaking"
-                  showQuestionMarks
-                  label="Examiner orb asking What is a deadlock?"
-                />
-              </div>
-              <div className="vr-sample-bubble">
-                <span className="vr-sample-bubble-label">Sample examiner question</span>
-                <p className="vr-sample-bubble-text">What is a deadlock?</p>
-              </div>
+              <VivaScene />
             </div>
           </div>
         </section>
@@ -133,6 +123,7 @@ export default function HomePage() {
             <div className="vr-steps-grid">
               {STEPS.map((step) => (
                 <article key={step.number} className="vr-step-card">
+                  <StepArt index={Number(step.number) - 1} />
                   <span className="vr-step-num tabular-nums">{step.number}</span>
                   <h3 className="vr-step-title">{step.title}</h3>
                   <p className="vr-step-desc">{step.description}</p>
