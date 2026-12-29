@@ -1,0 +1,6 @@
+{
+  "name": "VivaReady",
+  "description": "Practise university vivas by voice or text with an AI examiner. Upload your notes, get scored feedback, and revise your weak spots.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
