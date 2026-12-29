@@ -707,7 +707,7 @@ export default function PracticePage() {
   const ringOffset = ringCircumference - (scorePct / 100) * ringCircumference;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F7F2] text-[#14241D]">
+    <div className="min-h-screen flex flex-col bg-[#FAF7FF] text-[#1B1530]">
       <Navbar />
 
       <main className="vr-practice-main flex-1">
@@ -717,7 +717,7 @@ export default function PracticePage() {
             <>
               <div className="mb-8 max-w-2xl">
                 <p className="vr-section-eyebrow">Practice room</p>
-                <h1 className="font-display text-[clamp(2rem,4vw,2.9rem)] font-medium text-[#0F2E24] m-0">
+                <h1 className="font-display text-[clamp(2rem,4vw,2.9rem)] font-medium text-[#1E1636] m-0">
                   Set up your viva session
                 </h1>
               </div>
@@ -793,13 +793,13 @@ export default function PracticePage() {
                     >
                       <Upload
                         size={22}
-                        className="mx-auto mb-2 text-[#0F2E24]"
+                        className="mx-auto mb-2 text-[#1E1636]"
                         aria-hidden="true"
                       />
-                      <p className="m-0 font-medium text-[#0F2E24]">
+                      <p className="m-0 font-medium text-[#1E1636]">
                         Drop PDF or TXT notes here, or tap to browse
                       </p>
-                      <p className="m-0 mt-1 text-sm text-[#465B51] tabular-nums">
+                      <p className="m-0 mt-1 text-sm text-[#544D6B] tabular-nums">
                         Max 3 MB total · {formatBytes(totalBytes)} used
                       </p>
                     </div>
@@ -820,11 +820,11 @@ export default function PracticePage() {
                             <div className="flex items-center gap-2 min-w-0">
                               <FileText
                                 size={16}
-                                className="shrink-0 text-[#0F2E24]"
+                                className="shrink-0 text-[#1E1636]"
                                 aria-hidden="true"
                               />
                               <span className="vr-file-name">{file.name}</span>
-                              <span className="text-[#465B51] tabular-nums shrink-0">
+                              <span className="text-[#544D6B] tabular-nums shrink-0">
                                 {formatBytes(file.sizeBytes)}
                               </span>
                             </div>
@@ -901,7 +901,7 @@ export default function PracticePage() {
                     <ExaminerOrb state={loading ? 'thinking' : 'idle'} />
                   </div>
                   <div>
-                    <h2 className="font-display text-2xl font-medium text-[#F4F7F2] m-0 mb-3">
+                    <h2 className="font-display text-2xl font-medium text-[#FAF7FF] m-0 mb-3">
                       What to expect
                     </h2>
                     <ul className="vr-side-list">
@@ -912,7 +912,7 @@ export default function PracticePage() {
                     </ul>
                   </div>
                   {!speechSupported && (
-                    <div className="text-sm text-[#FBF1DA] bg-white/10 rounded-xl p-3.5 leading-relaxed">
+                    <div className="text-sm text-[#FFEDE8] bg-white/10 rounded-xl p-3.5 leading-relaxed">
                       Your browser does not support voice recognition. You can still complete the full viva by typing your answers.
                     </div>
                   )}
@@ -950,7 +950,7 @@ export default function PracticePage() {
                     />
                   </div>
                   <div>
-                    <p className="font-display text-xl font-medium text-[#F4F7F2] m-0 mb-1">
+                    <p className="font-display text-xl font-medium text-[#FAF7FF] m-0 mb-1">
                       {loading
                         ? 'Thinking...'
                         : isListening
@@ -1002,8 +1002,8 @@ export default function PracticePage() {
                 {/* Chat panel */}
                 <section className="vr-chat-panel" aria-label="Viva conversation">
                   <div className="vr-chat-topbar">
-                    <div className="text-sm text-[#465B51] tabular-nums">
-                      <strong className="text-[#0F2E24]">Question {questionNumber}</strong>
+                    <div className="text-sm text-[#544D6B] tabular-nums">
+                      <strong className="text-[#1E1636]">Question {questionNumber}</strong>
                       {currentTopic && (
                         <>
                           <span className="mx-2" aria-hidden="true">·</span>
@@ -1072,7 +1072,7 @@ export default function PracticePage() {
                     {loading && (
                       <div className="vr-msg vr-msg-examiner" role="status">
                         <div className="vr-msg-label">Examiner</div>
-                        <p className="m-0 text-[#465B51]">{loadingLabel || 'Thinking...'}</p>
+                        <p className="m-0 text-[#544D6B]">{loadingLabel || 'Thinking...'}</p>
                       </div>
                     )}
                     <div ref={messagesEndRef} />
@@ -1192,7 +1192,7 @@ export default function PracticePage() {
             <section aria-label="Viva performance report">
               <div className="mb-6">
                 <p className="vr-section-eyebrow">Session complete</p>
-                <h1 className="font-display text-[clamp(2rem,4vw,2.8rem)] font-medium text-[#0F2E24] m-0">
+                <h1 className="font-display text-[clamp(2rem,4vw,2.8rem)] font-medium text-[#1E1636] m-0">
                   Your viva report
                 </h1>
               </div>
@@ -1217,7 +1217,7 @@ export default function PracticePage() {
                     cy="63"
                     r="52"
                     fill="none"
-                    stroke="rgba(244, 247, 242, 0.2)"
+                    stroke="rgba(250, 247, 255, 0.2)"
                     strokeWidth="9"
                   />
                   <circle
@@ -1225,7 +1225,7 @@ export default function PracticePage() {
                     cy="63"
                     r="52"
                     fill="none"
-                    stroke="#F2B84B"
+                    stroke="#FF8A70"
                     strokeWidth="9"
                     strokeLinecap="round"
                     strokeDasharray={ringCircumference}
@@ -1236,8 +1236,8 @@ export default function PracticePage() {
                     x="63"
                     y="60"
                     textAnchor="middle"
-                    fill="#F4F7F2"
-                    fontFamily="Fraunces, Georgia, serif"
+                    fill="#FAF7FF"
+                    fontFamily="Bricolage Grotesque, Georgia, serif"
                     fontSize="30"
                     fontWeight="600"
                   >
@@ -1247,7 +1247,7 @@ export default function PracticePage() {
                     x="63"
                     y="80"
                     textAnchor="middle"
-                    fill="#7FCFA8"
+                    fill="#B9A7FF"
                     fontFamily="Inter, sans-serif"
                     fontSize="13"
                     fontWeight="600"
@@ -1257,13 +1257,13 @@ export default function PracticePage() {
                 </svg>
 
                 <div>
-                  <p className="text-sm text-[#7FCFA8] font-medium m-0 mb-2">
+                  <p className="text-sm text-[#B9A7FF] font-medium m-0 mb-2">
                     {subject.trim() || 'Operating Systems'} · {style} · {language}
                   </p>
-                  <h2 className="font-display text-2xl sm:text-3xl font-medium text-[#F4F7F2] m-0 mb-3">
+                  <h2 className="font-display text-2xl sm:text-3xl font-medium text-[#FAF7FF] m-0 mb-3">
                     Overall score: <span className="tabular-nums">{report.overallScore}/10</span>
                   </h2>
-                  <p className="m-0 text-[#F4F7F2]/88 max-w-xl leading-relaxed">
+                  <p className="m-0 text-[#FAF7FF]/88 max-w-xl leading-relaxed">
                     {report.summary}
                   </p>
                 </div>
@@ -1271,7 +1271,7 @@ export default function PracticePage() {
 
               <div className="vr-report-grid">
                 <div className="vr-card">
-                  <h3 className="font-display text-xl font-medium text-[#0F2E24] m-0 mb-4">
+                  <h3 className="font-display text-xl font-medium text-[#1E1636] m-0 mb-4">
                     Strong topics
                   </h3>
                   {report.strongTopics.length > 0 ? (
@@ -1281,14 +1281,14 @@ export default function PracticePage() {
                       ))}
                     </ul>
                   ) : (
-                    <p className="m-0 text-[#465B51]">
+                    <p className="m-0 text-[#544D6B]">
                       Answer a few more questions confidently to surface your strongest topics.
                     </p>
                   )}
                 </div>
 
                 <div className="vr-card">
-                  <h3 className="font-display text-xl font-medium text-[#0F2E24] m-0 mb-4">
+                  <h3 className="font-display text-xl font-medium text-[#1E1636] m-0 mb-4">
                     Weak topics
                   </h3>
                   {report.weakTopics.length > 0 ? (
@@ -1298,7 +1298,7 @@ export default function PracticePage() {
                       ))}
                     </ul>
                   ) : (
-                    <p className="m-0 text-[#465B51]">
+                    <p className="m-0 text-[#544D6B]">
                       No weak topics flagged in this session.
                     </p>
                   )}
@@ -1306,19 +1306,19 @@ export default function PracticePage() {
               </div>
 
               <div className="vr-card mb-7">
-                <h3 className="font-display text-2xl font-medium text-[#0F2E24] m-0 mb-5">
+                <h3 className="font-display text-2xl font-medium text-[#1E1636] m-0 mb-5">
                   3 things to revise
                 </h3>
                 <ol className="m-0 p-0 list-none flex flex-col gap-4">
                   {report.revisions.slice(0, 3).map((item, index) => (
                     <li
                       key={item}
-                      className="flex items-start gap-4 pb-4 border-b border-[rgba(15,46,36,0.1)] last:border-b-0 last:pb-0"
+                      className="flex items-start gap-4 pb-4 border-b border-[rgba(30, 22, 54,0.1)] last:border-b-0 last:pb-0"
                     >
-                      <span className="font-display text-xl font-semibold text-[#0F2E24] tabular-nums shrink-0">
+                      <span className="font-display text-xl font-semibold text-[#1E1636] tabular-nums shrink-0">
                         0{index + 1}
                       </span>
-                      <span className="text-[#14241D] leading-relaxed">{item}</span>
+                      <span className="text-[#1B1530] leading-relaxed">{item}</span>
                     </li>
                   ))}
                 </ol>
@@ -1345,24 +1345,24 @@ export default function PracticePage() {
 
               {showTranscriptInReport && history.length > 0 && (
                 <div className="vr-card mt-6 flex flex-col gap-5">
-                  <h3 className="font-display text-xl font-medium text-[#0F2E24] m-0">
+                  <h3 className="font-display text-xl font-medium text-[#1E1636] m-0">
                     Session transcript
                   </h3>
                   {history.map((turn, idx) => (
                     <div
                       key={`${turn.topic}-${idx}`}
-                      className="pb-5 border-b border-[rgba(15,46,36,0.1)] last:border-b-0 last:pb-0"
+                      className="pb-5 border-b border-[rgba(30, 22, 54,0.1)] last:border-b-0 last:pb-0"
                     >
-                      <p className="m-0 text-sm text-[#465B51] tabular-nums mb-1">
+                      <p className="m-0 text-sm text-[#544D6B] tabular-nums mb-1">
                         Question {idx + 1} · {turn.topic} · Score {turn.score}/10
                       </p>
-                      <p className="font-display text-lg text-[#0F2E24] m-0 mb-2">
+                      <p className="font-display text-lg text-[#1E1636] m-0 mb-2">
                         {turn.question}
                       </p>
                       <p className="m-0 mb-2">
                         <strong>Your answer:</strong> {turn.answer}
                       </p>
-                      <p className="m-0 text-sm text-[#465B51]">
+                      <p className="m-0 text-sm text-[#544D6B]">
                         <strong>Tip:</strong> {turn.tip}
                       </p>
                     </div>

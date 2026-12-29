@@ -37,19 +37,19 @@ export default function ExaminerOrb({
       >
         <defs>
           <radialGradient id="vrOrbGlow" cx="50%" cy="45%" r="55%">
-            <stop offset="0%" stopColor="#7FCFA8" stopOpacity="0.42" />
-            <stop offset="55%" stopColor="#7FCFA8" stopOpacity="0.12" />
-            <stop offset="100%" stopColor="#0F2E24" stopOpacity="0" />
+            <stop offset="0%" stopColor="#B9A7FF" stopOpacity="0.42" />
+            <stop offset="55%" stopColor="#B9A7FF" stopOpacity="0.12" />
+            <stop offset="100%" stopColor="#1E1636" stopOpacity="0" />
           </radialGradient>
           <radialGradient id="vrCoreGrad" cx="38%" cy="32%" r="68%">
-            <stop offset="0%" stopColor="#9CE0BF" />
-            <stop offset="48%" stopColor="#3B8C68" />
-            <stop offset="100%" stopColor="#0B221A" />
+            <stop offset="0%" stopColor="#D9CEFF" />
+            <stop offset="48%" stopColor="#7C5CFF" />
+            <stop offset="100%" stopColor="#1E1636" />
           </radialGradient>
           <linearGradient id="vrRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#F2B84B" stopOpacity="0.9" />
-            <stop offset="50%" stopColor="#7FCFA8" stopOpacity="0.85" />
-            <stop offset="100%" stopColor="#F2B84B" stopOpacity="0.25" />
+            <stop offset="0%" stopColor="#FF8A70" stopOpacity="0.9" />
+            <stop offset="50%" stopColor="#B9A7FF" stopOpacity="0.85" />
+            <stop offset="100%" stopColor="#FF8A70" stopOpacity="0.25" />
           </linearGradient>
         </defs>
 
@@ -68,8 +68,8 @@ export default function ExaminerOrb({
             strokeLinecap="round"
             opacity="0.85"
           />
-          <circle cx="150" cy="28" r="5" fill="#F2B84B" />
-          <circle cx="255" cy="212" r="3.5" fill="#7FCFA8" />
+          <circle cx="150" cy="28" r="5" fill="#FF8A70" />
+          <circle cx="255" cy="212" r="3.5" fill="#B9A7FF" />
         </g>
 
         {/* Middle counter-rotating ring */}
@@ -78,13 +78,13 @@ export default function ExaminerOrb({
             cx="150"
             cy="150"
             r="102"
-            stroke="#7FCFA8"
+            stroke="#B9A7FF"
             strokeWidth="1.4"
             strokeDasharray="62 18 14 18"
             strokeLinecap="round"
             opacity="0.65"
           />
-          <circle cx="62" cy="99" r="3" fill="#F4F7F2" opacity="0.85" />
+          <circle cx="62" cy="99" r="3" fill="#FAF7FF" opacity="0.85" />
         </g>
 
         {/* Inner breathing ring */}
@@ -93,7 +93,7 @@ export default function ExaminerOrb({
           cx="150"
           cy="150"
           r="84"
-          stroke={state === 'listening' ? '#F2B84B' : '#F4F7F2'}
+          stroke={state === 'listening' ? '#FF8A70' : '#FAF7FF'}
           strokeWidth="1.2"
           opacity={state === 'listening' ? '0.68' : '0.28'}
         />
@@ -104,7 +104,7 @@ export default function ExaminerOrb({
           cx="150"
           cy="150"
           r="70"
-          stroke="rgba(244, 247, 242, 0.25)"
+          stroke="rgba(250, 247, 255, 0.25)"
           strokeWidth="1.2"
         />
 
@@ -119,7 +119,7 @@ export default function ExaminerOrb({
               width="6"
               height={bar.h}
               rx="3"
-              fill={state === 'listening' ? '#F2B84B' : '#F4F7F2'}
+              fill={state === 'listening' ? '#FF8A70' : '#FAF7FF'}
             />
           ))}
         </g>
@@ -127,9 +127,9 @@ export default function ExaminerOrb({
         {/* Floating question marks */}
         {showQuestionMarks && (
           <g
-            fontFamily="Fraunces, Georgia, serif"
+            fontFamily="Bricolage Grotesque, Georgia, serif"
             fontWeight="500"
-            fill="#F2B84B"
+            fill="#FF8A70"
             aria-hidden="true"
           >
             <text className="vr-float-q" x="34" y="80" fontSize="28">
@@ -140,7 +140,7 @@ export default function ExaminerOrb({
               x="248"
               y="92"
               fontSize="24"
-              fill="#7FCFA8"
+              fill="#B9A7FF"
             >
               ?
             </text>
@@ -149,7 +149,7 @@ export default function ExaminerOrb({
               x="44"
               y="240"
               fontSize="22"
-              fill="#F4F7F2"
+              fill="#FAF7FF"
             >
               ?
             </text>

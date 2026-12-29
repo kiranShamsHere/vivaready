@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --vr-deep: #0F2E24;
-  --vr-deep-elevated: #163C30;
-  --vr-mint: #7FCFA8;
-  --vr-mint-soft: #E2F2EA;
-  --vr-paper: #F4F7F2;
+  --vr-deep: #1E1636;
+  --vr-deep-elevated: #2D2250;
+  --vr-mint: #B9A7FF;
+  --vr-mint-soft: #EEE9FF;
+  --vr-paper: #FAF7FF;
   --vr-surface: #FFFFFF;
-  --vr-amber: #F2B84B;
-  --vr-amber-soft: #FBF1DA;
-  --vr-ink: #14241D;
-  --vr-muted: #465B51;
-  --vr-border: rgba(15, 46, 36, 0.13);
-  --vr-border-strong: rgba(15, 46, 36, 0.24);
-  --vr-border-dark: rgba(244, 247, 242, 0.16);
+  --vr-amber: #FF8A70;
+  --vr-amber-soft: #FFEDE8;
+  --vr-ink: #1B1530;
+  --vr-muted: #544D6B;
+  --vr-border: rgba(30, 22, 54, 0.13);
+  --vr-border-strong: rgba(30, 22, 54, 0.24);
+  --vr-border-dark: rgba(250, 247, 255, 0.16);
   --vr-danger: #9B2C2C;
   --vr-danger-bg: #FDECEC;
   --vr-radius-sm: 10px;
@@ -32,7 +32,7 @@
   }
 
   body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     background-color: var(--vr-paper);
     color: var(--vr-ink);
     line-height: 1.6;
@@ -42,7 +42,7 @@
   }
 
   h1, h2, h3, .font-display {
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
     letter-spacing: -0.02em;
     line-height: 1.12;
     text-wrap: balance;
@@ -146,18 +146,18 @@
 }
 
 .vr-btn-outline:hover:not(:disabled) {
-  background-color: rgba(15, 46, 36, 0.06);
+  background-color: rgba(30, 22, 54, 0.06);
   border-color: var(--vr-deep);
 }
 
 .vr-btn-outline-light {
   background-color: transparent;
   color: var(--vr-paper);
-  border-color: rgba(244, 247, 242, 0.35);
+  border-color: rgba(250, 247, 255, 0.35);
 }
 
 .vr-btn-outline-light:hover:not(:disabled) {
-  background-color: rgba(244, 247, 242, 0.1);
+  background-color: rgba(250, 247, 255, 0.1);
   border-color: var(--vr-paper);
 }
 
@@ -182,7 +182,7 @@
   align-items: center;
   min-height: 44px;
   padding: 0 12px;
-  color: rgba(244, 247, 242, 0.78);
+  color: rgba(250, 247, 255, 0.78);
   text-decoration: underline;
   text-underline-offset: 4px;
   font-size: 0.92rem;
@@ -349,8 +349,8 @@
   min-height: 100dvh;
   width: 100%;
   background:
-    radial-gradient(ellipse 65% 55% at 50% 42%, rgba(127, 207, 168, 0.14), transparent 72%),
-    radial-gradient(ellipse 40% 35% at 85% 15%, rgba(242, 184, 75, 0.08), transparent 70%),
+    radial-gradient(ellipse 65% 55% at 50% 42%, rgba(185, 167, 255, 0.14), transparent 72%),
+    radial-gradient(ellipse 40% 35% at 85% 15%, rgba(255, 138, 112, 0.08), transparent 70%),
     var(--vr-deep);
   color: var(--vr-paper);
   display: flex;
@@ -397,7 +397,7 @@
 .vr-progress-track {
   width: 100%;
   height: 4px;
-  background-color: rgba(244, 247, 242, 0.18);
+  background-color: rgba(250, 247, 255, 0.18);
   border-radius: 9999px;
   overflow: hidden;
 }
@@ -415,13 +415,13 @@
   justify-content: space-between;
   gap: 12px;
   font-size: 0.92rem;
-  color: rgba(244, 247, 242, 0.86);
+  color: rgba(250, 247, 255, 0.86);
 }
 
 .vr-loader-caption {
   min-height: 54px;
   max-width: 460px;
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
   font-size: clamp(1.1rem, 2.8vw, 1.35rem);
   font-weight: 400;
   line-height: 1.45;
@@ -431,7 +431,7 @@
 
 .vr-loader-footer {
   font-size: 0.82rem;
-  color: rgba(244, 247, 242, 0.6);
+  color: rgba(250, 247, 255, 0.6);
 }
 
 /* ===========================
@@ -441,7 +441,7 @@
   position: sticky;
   top: 0;
   z-index: 40;
-  background-color: rgba(244, 247, 242, 0.94);
+  background-color: rgba(250, 247, 255, 0.94);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--vr-border);
 }
@@ -492,7 +492,7 @@
 }
 
 .vr-hamburger:hover {
-  background-color: rgba(15, 46, 36, 0.06);
+  background-color: rgba(30, 22, 54, 0.06);
 }
 
 @media (min-width: 768px) {
@@ -548,7 +548,7 @@
   position: fixed;
   inset: 0;
   z-index: 60;
-  background-color: rgba(15, 46, 36, 0.56);
+  background-color: rgba(30, 22, 54, 0.56);
   opacity: 0;
   pointer-events: none;
   transition: opacity 220ms var(--vr-ease);
@@ -615,7 +615,7 @@
   min-height: 48px;
   padding: 0 14px;
   border-radius: 12px;
-  color: rgba(244, 247, 242, 0.9);
+  color: rgba(250, 247, 255, 0.9);
   font-size: 1.05rem;
   font-weight: 500;
   text-decoration: none;
@@ -624,7 +624,7 @@
 
 .vr-drawer-link:hover,
 .vr-drawer-link.active {
-  background-color: rgba(127, 207, 168, 0.16);
+  background-color: rgba(185, 167, 255, 0.16);
   color: var(--vr-paper);
 }
 
@@ -635,7 +635,7 @@
   padding-block: 44px 64px;
   border-bottom: 1px solid var(--vr-border);
   background:
-    radial-gradient(ellipse 50% 60% at 85% 45%, rgba(127, 207, 168, 0.18), transparent 72%),
+    radial-gradient(ellipse 50% 60% at 85% 45%, rgba(185, 167, 255, 0.18), transparent 72%),
     var(--vr-paper);
 }
 
@@ -734,7 +734,7 @@
 }
 
 .vr-sample-bubble-text {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
   font-size: 1.08rem;
   font-weight: 500;
   color: var(--vr-deep);
@@ -797,7 +797,7 @@
 }
 
 .vr-step-num {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
   font-size: 1.6rem;
   font-weight: 500;
   color: var(--vr-deep);
@@ -879,13 +879,13 @@
 
 .vr-tip-card {
   background-color: var(--vr-mint-soft);
-  border: 1px solid rgba(15, 46, 36, 0.08);
+  border: 1px solid rgba(30, 22, 54, 0.08);
   border-radius: var(--vr-radius-md);
   padding: 26px 24px;
 }
 
 .vr-tip-text {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
   font-size: 1.18rem;
   font-weight: 400;
   line-height: 1.48;
@@ -916,7 +916,7 @@
   text-align: left;
   cursor: pointer;
   color: var(--vr-deep);
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
   font-size: 1.18rem;
   font-weight: 500;
 }
@@ -936,7 +936,7 @@
 
 .vr-final-banner {
   background:
-    radial-gradient(ellipse 60% 80% at 90% 50%, rgba(127, 207, 168, 0.16), transparent 70%),
+    radial-gradient(ellipse 60% 80% at 90% 50%, rgba(185, 167, 255, 0.16), transparent 70%),
     var(--vr-deep);
   color: var(--vr-paper);
   border-radius: var(--vr-radius-lg);
@@ -1049,7 +1049,7 @@
 .vr-input:focus,
 .vr-textarea:focus {
   border-color: var(--vr-deep);
-  outline: 2px solid rgba(15, 46, 36, 0.2);
+  outline: 2px solid rgba(30, 22, 54, 0.2);
   outline-offset: 0;
 }
 
@@ -1157,13 +1157,13 @@
 .vr-alert-amber {
   background-color: var(--vr-amber-soft);
   color: #5C3D00;
-  border: 1px solid rgba(242, 184, 75, 0.55);
+  border: 1px solid rgba(255, 138, 112, 0.55);
 }
 
 .vr-alert-info {
   background-color: var(--vr-mint-soft);
   color: var(--vr-deep);
-  border: 1px solid rgba(15, 46, 36, 0.14);
+  border: 1px solid rgba(30, 22, 54, 0.14);
 }
 
 /* Setup side panel */
@@ -1186,7 +1186,7 @@
 .vr-side-list {
   margin: 0;
   padding-left: 18px;
-  color: rgba(244, 247, 242, 0.85);
+  color: rgba(250, 247, 255, 0.85);
   font-size: 0.93rem;
   line-height: 1.7;
 }
@@ -1232,7 +1232,7 @@
 
 .vr-chat-meta {
   font-size: 0.82rem;
-  color: rgba(244, 247, 242, 0.78);
+  color: rgba(250, 247, 255, 0.78);
   line-height: 1.5;
 }
 
@@ -1300,7 +1300,7 @@
   align-self: flex-start;
   background-color: var(--vr-amber-soft);
   color: #5C3D00;
-  border: 1px solid rgba(242, 184, 75, 0.55);
+  border: 1px solid rgba(255, 138, 112, 0.55);
   border-bottom-left-radius: 6px;
 }
 
@@ -1322,14 +1322,14 @@
 }
 
 .vr-feedback-score {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
   font-size: 1.25rem;
   font-weight: 600;
   color: var(--vr-deep);
 }
 
 .vr-question-text {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
   font-size: 1.12rem;
   font-weight: 500;
   color: var(--vr-deep);
@@ -1460,4 +1460,25 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Hover borders and motion */
+.vr-card, .vr-step-card, .vr-tip-card, .vr-feature-item, .vr-faq-item {
+  transition: translate .25s var(--vr-ease), border-color .25s, box-shadow .25s;
+}
+@media (hover: hover) {
+  .vr-card:hover, .vr-step-card:hover, .vr-tip-card:hover, .vr-feature-item:hover, .vr-faq-item:hover {
+    translate: 0 -4px;
+    border-color: #7C5CFF;
+    box-shadow: 6px 6px 0 #B9A7FF;
+  }
+  .vr-btn:not(:disabled):hover { box-shadow: 0 0 0 4px rgba(185, 167, 255, .45); }
+}
+.vr-hero-title, .vr-hero-text, .vr-hero-actions { animation: vr-rise .6s var(--vr-ease) both; }
+.vr-hero-text { animation-delay: .1s; }
+.vr-hero-actions { animation-delay: .2s; }
+.vr-msg { animation: vr-rise .35s var(--vr-ease) both; }
+@keyframes vr-rise { from { opacity: 0; translate: 0 14px; } }
+@media (prefers-reduced-motion: reduce) {
+  .vr-hero-title, .vr-hero-text, .vr-hero-actions, .vr-msg { animation: none; }
 }
