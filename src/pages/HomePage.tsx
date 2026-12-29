@@ -80,7 +80,7 @@ export default function HomePage() {
   }, [location.hash]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F7F2] text-[#14241D]">
+    <div className="min-h-screen flex flex-col bg-[#FAF7FF] text-[#1B1530]">
       <Navbar />
 
       <main className="flex-1">
