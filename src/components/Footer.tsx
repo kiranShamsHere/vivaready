@@ -8,13 +8,13 @@ export default function Footer() {
         <div className="flex items-center gap-5">
           <Link
             to="/home"
-            className="text-[#465B51] hover:text-[#0F2E24] no-underline min-h-[44px] inline-flex items-center"
+            className="text-[#544D6B] hover:text-[#1E1636] no-underline min-h-[44px] inline-flex items-center"
           >
             Home
           </Link>
           <Link
             to="/practice"
-            className="text-[#465B51] hover:text-[#0F2E24] no-underline min-h-[44px] inline-flex items-center"
+            className="text-[#544D6B] hover:text-[#1E1636] no-underline min-h-[44px] inline-flex items-center"
           >
             Practice
           </Link>
