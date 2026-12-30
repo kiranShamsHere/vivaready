@@ -181,6 +181,17 @@ function mapGeminiError(error: unknown): { status: number; message: string; code
   };
 }
 
+// best effort: memory is per server instance and resets on cold starts
+const hits = new Map<string, number[]>();
+function tooMany(req: unknown): boolean {
+  const ip = String((req as { headers?: Record<string, unknown> }).headers?.['x-forwarded-for'] ?? 'local').split(',')[0];
+  const now = Date.now();
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < 600_000);
+  recent.push(now);
+  hits.set(ip, recent);
+  return recent.length > 60;
+}
+
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   if (req.method === 'OPTIONS') {
     res.setHeader('Allow', 'POST, OPTIONS');
@@ -190,6 +201,10 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST, OPTIONS');
     return res.status(405).json({ error: 'Method not allowed. Use POST.' });
+  }
+
+  if (tooMany(req)) {
+    return res.status(429).json({ error: 'Too many requests. Please wait a few minutes.' });
   }
 
   const apiKey = process.env.GEMINI_API_KEY;
@@ -202,8 +217,33 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
 
   const body = parseBody(req.body);
   const action = body.action;
-  if (!action || !['start', 'answer', 'hint', 'report'].includes(action)) {
+  if (!action || !['start', 'answer', 'hint', 'report', 'model', 'lesson', 'tts'].includes(action)) {
     return res.status(400).json({ error: 'Invalid or missing action.' });
+  }
+
+  if ((action as string) === 'tts') {
+    const { text, voice } = body as { text?: unknown; voice?: unknown };
+    const tts = new GoogleGenAI({ apiKey });
+    let reason = 'No audio returned';
+    // try the newer voice model first, then the older one
+    for (const model of ['gemini-3.1-flash-tts-preview', 'gemini-2.5-flash-preview-tts']) {
+      try {
+        const out = await tts.models.generateContent({
+          model,
+          contents: `The text below is Urdu written in Roman letters. Read it aloud as a native Pakistani Urdu speaker: ${String(text ?? '').slice(0, 900)}`,
+          config: {
+            responseModalities: ['AUDIO'],
+            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice === 'Puck' ? 'Puck' : 'Kore' } } },
+          },
+        });
+        const audio = out.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
+        if (audio) return res.status(200).json({ audio });
+      } catch (error) {
+        reason = error instanceof Error ? error.message : String(error);
+        console.error('TTS failed', model, reason);
+      }
+    }
+    return res.status(502).json({ error: reason.slice(0, 400) });
   }
 
   const subject = (body.subject || 'General Computer Science').trim().slice(0, 140);
@@ -211,6 +251,9 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     body.style === 'Friendly' || body.style === 'Strict' ? body.style : 'Normal';
   const language: ExaminerLanguage =
     body.language === 'Roman Urdu' ? 'Roman Urdu' : 'English';
+  const urduRule = (body.language as string) === 'Urdu'
+    ? '\nWrite every greeting, question, feedback, hint and report text in Roman Urdu (Urdu language written with English letters), never in Urdu script or plain English. Common technical terms may stay in English.'
+    : '';
 
   const files = Array.isArray(body.files) ? body.files : [];
   let totalBytes = 0;
@@ -247,10 +290,24 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
   });
 
-  const systemInstruction = buildSystemInstruction(subject, style, language);
+  const focus = String((body as { focus?: unknown }).focus ?? '').slice(0, 700);
+  const systemInstruction = `${buildSystemInstruction(subject, style, language)}\nStudent preferences: ${focus}${urduRule}`;
   const noteBlocks = buildNotesContentBlocks(files);
 
   try {
+    if ((action as string) === 'model' || (action as string) === 'lesson') {
+      const question = String((body as { currentQuestion?: unknown }).currentQuestion ?? '').slice(0, 600);
+      const reply = await ai.interactions.create({
+        model: MODEL_NAME,
+        system_instruction: systemInstruction,
+        input: [...noteBlocks, { type: 'text', text: (action as string) === 'lesson'
+          ? `Teach this topic to a student who is weak in it, with one simple example, under 120 words, plain text only: ${question}`
+          : `Give a strong model answer a student could say aloud to this viva question, under 90 words, plain text only: ${question}` }],
+        store: false,
+      });
+      return res.status(200).json({ model: (reply.output_text ?? '').trim() });
+    }
+
     if (action === 'start') {
       const promptText = [
         `Start a new oral viva exam for the subject: "${subject}".`,
