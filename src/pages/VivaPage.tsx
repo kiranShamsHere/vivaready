@@ -15,8 +15,13 @@ import '../viva.css';
 const STEPS = ['Your examiner', 'Speaking speed', 'Subject', 'Study material', 'Main topics', 'Timer', 'Questions', 'Question type', 'Style and language'];
 const TYPES = ['Conceptual', 'Logical', 'Practical', 'Scenario based', 'Mixed'];
 
+// browsers do not report voice gender, so go by the voice name
+const FEMALE = /female|zira|hazel|susan|samantha|aria|jenny|heera|sonia|libby|natasha|karen|moira|tessa|neerja|google us english/i;
+const MALE = /\bmale\b|david|mark|george|ravi|guy|ryan|daniel|alex|fred|rishi|prabhat|thomas|william|christopher|eric/i;
+const fits = (name: string, who: string) => (who === 'Girl' ? FEMALE : MALE).test(name);
+
 async function api<T>(payload: object): Promise<T> {
-  const res = await fetch('/api/examiner', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+  const res = await fetch('/api/examiner', { signal: AbortSignal.timeout(45000), method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || 'The examiner is unavailable. Try again.');
   return data as T;
@@ -85,6 +90,11 @@ export default function VivaPage() {
     const t = window.setTimeout(() => setLeft(left - 1), 1000);
     return () => window.clearTimeout(t);
   }, [left, current, busy, talking, showSetup, s.timer]);
+
+  const matching = voices.filter((v) => fits(v.name, s.who));
+  useEffect(() => {
+    if (matching.length && !matching.some((v) => v.voiceURI === s.voice)) set({ voice: matching[0].voiceURI });
+  }, [s.who, voices, s.voice]);
 
   const say = (input: string) => {
     const text = input.trim();
@@ -246,7 +256,7 @@ export default function VivaPage() {
 
   const panels = [
     <>{chips(['Girl', 'Boy'], s.who, (who) => set({ who }))}{!current && <Avatar3D who={s.who} talking={talking} />}
-      <select value={s.voice} onChange={(e) => set({ voice: e.target.value })} aria-label="Voice"><option value="">Default voice</option>{voices.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{v.name}</option>)}</select></>,
+      <select value={s.voice} onChange={(e) => set({ voice: e.target.value })} aria-label="Voice">{!matching.length && <option value="">Default voice</option>}{matching.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{v.name}</option>)}</select>{voices.length > 0 && !matching.length && <p>This device has no {s.who === 'Girl' ? 'female' : 'male'} English voice, so the default is used.</p>}</>,
     <><input type="range" min="0.5" max="1.5" step="0.1" value={s.rate} aria-label="Speed" onChange={(e) => set({ rate: Number(e.target.value) })} /><p>{s.rate}x</p>
       <button onClick={() => { setVoicePrefs({ voice: s.voice, rate: s.rate }); say('This is how fast I will ask your questions.'); }}>Test voice</button></>,
     <><input value={s.name} maxLength={60} placeholder="Your name (optional)" aria-label="Student name" onChange={(e) => set({ name: e.target.value })} />
@@ -319,7 +329,8 @@ export default function VivaPage() {
       <p>Changes apply from the next question. Voice and speed apply right away.</p>
       {STEPS.map((title, i) => <section className="card" key={title}><h2>{title}</h2>{panels[i]}</section>)}
       {error && <p role="alert">{error}</p>}
-      <button className="go resume" disabled={busy || !s.subject.trim()} onClick={resume}>Resume viva</button>
+      {!s.subject.trim() && <p role="status">Add a subject to resume.</p>}
+      <button className="go resume" disabled={!s.subject.trim()} onClick={resume}>Resume viva</button>
     </main>
   );
 
