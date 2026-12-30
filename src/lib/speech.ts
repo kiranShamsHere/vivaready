@@ -34,6 +34,7 @@ export function speakText(
     pitch?: number;
     lang?: string;
     onStart?: () => void;
+    onWord?: (charIndex: number) => void;
     onEnd?: () => void;
   }
 ): () => void {
@@ -66,6 +67,7 @@ export function speakText(
     if (preferred) utterance.voice = preferred;
 
     utterance.onstart = () => options?.onStart?.();
+    utterance.onboundary = (e) => { if (e.name === 'word') options?.onWord?.(e.charIndex); };
     utterance.onend = finish;
     utterance.onerror = finish;
 
