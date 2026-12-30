@@ -37,7 +37,7 @@ const FEATURES = [
     line: 'Match the room mood you want to rehearse before exam day.',
   },
   {
-    title: 'English or Roman Urdu',
+    title: 'English or Urdu',
     line: 'Practise in the language that feels most natural when you explain concepts.',
   },
 ];

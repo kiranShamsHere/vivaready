@@ -1,146 +1,52 @@
-import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import ExaminerOrb from '../components/ExaminerOrb';
-import Logo from '../components/Logo';
+import { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import Avatar3D from '../components/Avatar3D';
+import Lyrics from '../components/Lyrics';
 import { speakText, stopSpeaking } from '../lib/speech';
+import '../viva.css';
 
-const STATUS_MESSAGES = [
-  "Arranging the examiner's chair",
-  'Shuffling questions',
-  'Testing your mic',
-];
-
-const WELCOME_LINE =
-  'Welcome to VivaReady. Take a deep breath. Your viva starts when you are ready.';
-
-const LOADER_DURATION_MS = 3000;
+const WELCOME = 'Welcome to VivaReady. Take a deep breath. Your viva starts when you are ready.';
+const TIPS = ["Arranging the examiner's chair", 'Shuffling questions', 'Testing your mic'];
 
 export default function LoaderPage() {
   const navigate = useNavigate();
   const [progress, setProgress] = useState(0);
-  const [phase, setPhase] = useState<'loading' | 'ready' | 'speaking'>('loading');
-  const cancelSpeechRef = useRef<(() => void) | null>(null);
-  const redirectTimerRef = useRef<number | null>(null);
+  const [talking, setTalking] = useState(false);
+  const [started, setStarted] = useState(false);
+  const [at, setAt] = useState(-1);
+  const ready = progress >= 100;
 
   useEffect(() => {
-    const startTime = performance.now();
-    let frameId = 0;
-
-    const tick = (now: number) => {
-      const elapsed = now - startTime;
-      const pct = Math.min(100, Math.round((elapsed / LOADER_DURATION_MS) * 100));
-      setProgress(pct);
-      if (elapsed < LOADER_DURATION_MS) {
-        frameId = window.requestAnimationFrame(tick);
-      } else {
-        setPhase('ready');
-      }
-    };
-
-    frameId = window.requestAnimationFrame(tick);
-
-    return () => {
-      window.cancelAnimationFrame(frameId);
-      cancelSpeechRef.current?.();
-      if (redirectTimerRef.current) window.clearTimeout(redirectTimerRef.current);
-      stopSpeaking();
-    };
+    const timer = window.setInterval(() => setProgress((p) => Math.min(100, p + 2)), 60);
+    return () => { window.clearInterval(timer); stopSpeaking(); };
   }, []);
 
-  const currentStatusIndex =
-    progress < 34 ? 0 : progress < 67 ? 1 : 2;
+  useEffect(() => {
+    if (!talking) return;
+    const timer = window.setInterval(() => setAt((a) => a + 1), 360);
+    return () => window.clearInterval(timer);
+  }, [talking]);
 
-  const handleSkip = () => {
-    cancelSpeechRef.current?.();
-    if (redirectTimerRef.current) window.clearTimeout(redirectTimerRef.current);
-    stopSpeaking();
-    navigate('/home', { replace: true });
-  };
-
-  const handleEnterRoom = () => {
-    setPhase('speaking');
-    cancelSpeechRef.current = speakText(WELCOME_LINE, {
-      rate: 0.96,
-      onEnd: () => {
-        redirectTimerRef.current = window.setTimeout(() => {
-          navigate('/home', { replace: true });
-        }, 350);
-      },
+  const enter = () => {
+    setStarted(true);
+    speakText(WELCOME, {
+      onStart: () => setTalking(true),
+      onWord: (i) => setAt(WELCOME.slice(0, i).split(/\s+/).filter(Boolean).length),
+      onEnd: () => { setTalking(false); window.setTimeout(() => navigate('/home'), 600); },
     });
   };
 
   return (
-    <main className="vr-loader" aria-label="Preparing your viva room">
-      <div className="vr-loader-top">
-        <Logo tone="light" />
-        <button type="button" className="vr-link-quiet" onClick={handleSkip}>
-          Skip
-        </button>
+    <main className="loader">
+      <div className={talking ? 'bloom on' : 'bloom'}>
+        <i /><i /><i />
+        <Avatar3D who="Girl" talking={talking} asleep={!ready} />
       </div>
-
-      <section className="vr-loader-center">
-        <div className="vr-loader-orb-box">
-          <ExaminerOrb
-            state={phase === 'speaking' ? 'speaking' : 'idle'}
-            showQuestionMarks
-            label="VivaReady examiner orb warming up"
-          />
-        </div>
-
-        {phase === 'loading' && (
-          <div className="vr-loader-progress-wrap" aria-live="polite">
-            <div
-              className="vr-progress-track"
-              role="progressbar"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={progress}
-              aria-label="Preparing examiner room"
-            >
-              <div
-                className="vr-progress-fill"
-                style={{ width: `${progress}%` }}
-              />
-            </div>
-            <div className="vr-loader-status-row">
-              <span>{STATUS_MESSAGES[currentStatusIndex]}</span>
-              <span className="tabular-nums font-medium">{progress}%</span>
-            </div>
-          </div>
-        )}
-
-        {phase === 'ready' && (
-          <div className="flex flex-col items-center gap-5">
-            <p className="vr-loader-caption m-0">
-              Your calm practice room is ready.
-            </p>
-            <button
-              type="button"
-              className="vr-btn vr-btn-amber"
-              onClick={handleEnterRoom}
-            >
-              Enter the viva room
-            </button>
-          </div>
-        )}
-
-        {phase === 'speaking' && (
-          <div className="flex flex-col items-center gap-4" aria-live="polite">
-            <p className="vr-loader-caption m-0">{WELCOME_LINE}</p>
-            <button
-              type="button"
-              className="vr-btn vr-btn-outline-light vr-btn-sm"
-              onClick={handleSkip}
-            >
-              Continue to home
-            </button>
-          </div>
-        )}
-      </section>
-
-      <p className="vr-loader-footer m-0">
-        Turn sound on for the spoken welcome, or select Skip anytime.
-      </p>
+      <h1>Viva<span>Ready</span></h1>
+      {started ? <Lyrics text={WELCOME} at={at} /> : <p role="status">{ready ? 'Your examiner is awake' : TIPS[Math.min(2, Math.floor(progress / 34))]}</p>}
+      {!ready && <progress value={progress} max={100} aria-label="Loading" />}
+      {ready && !started && <button onClick={enter}>Enter the viva room</button>}
+      <Link to="/home" onClick={stopSpeaking}>Skip</Link>
     </main>
   );
 }

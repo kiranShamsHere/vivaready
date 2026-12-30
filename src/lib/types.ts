@@ -11,6 +11,8 @@ export interface UploadedNoteFile {
 }
 
 export interface HistoryTurn {
+  model?: string;
+  stats?: string;
   question: string;
   answer: string;
   score: number;
