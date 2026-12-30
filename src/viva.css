@@ -1,0 +1,203 @@
+.viva { min-height: 100dvh; max-width: 620px; margin: auto; padding: 20px; display: flex; flex-direction: column; gap: 14px; justify-content: center; text-align: center; color: #1e1636; }
+.viva .card { display: grid; gap: 16px; padding: 24px; background: #fff; border: 2px solid #1e1636; border-radius: 28px; box-shadow: 8px 8px 0 #b9a7ff; animation: slide .35s ease both; }
+.viva button, .viva input, .viva select, .viva textarea { font: inherit; color: inherit; min-height: 46px; padding: 8px 18px; border: 2px solid #1e1636; border-radius: 16px; background: #fff; max-width: 100%; }
+.viva button { cursor: pointer; transition: translate .2s; }
+.viva button:hover:not(:disabled) { translate: 0 -2px; }
+.viva button:disabled { opacity: .5; }
+.viva .go, .viva button[aria-pressed='true'] { background: #1e1636; color: #fff; }
+.viva progress, .viva input[type='range'] { width: 100%; accent-color: #7c5cff; }
+.viva ul { list-style: none; padding: 0; margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.avatar { width: min(300px, 75vw); margin: auto; }
+.avatar .eyes, .avatar .mouth { transform-box: fill-box; transform-origin: center; }
+.avatar .eyes { animation: blink 4s infinite; }
+.avatar.talking .mouth { animation: talk .28s ease-in-out infinite alternate; }
+.avatar.talking { animation: nod 2s ease-in-out infinite; }
+.stage { justify-content: flex-start; }
+.drawer { text-align: left; max-height: 55vh; overflow: auto; }
+.drawer div { display: flex; justify-content: space-between; gap: 12px; }
+.drawer dd { margin: 0; overflow-wrap: anywhere; }
+@keyframes blink { 95% { scale: 1 .1; } }
+@keyframes talk { to { scale: 1 3; } }
+@keyframes nod { 50% { translate: 0 -6px; } }
+@keyframes slide { from { opacity: 0; translate: 30px 0; } }
+@media (prefers-reduced-motion: reduce) { .avatar, .avatar *, .viva .card { animation: none !important; } }
+
+/* 3D stage */
+.viva.stage { max-width: none; color: #fff; background: radial-gradient(circle at 20% 20%, #7c5cff88, transparent 45%), radial-gradient(circle at 80% 70%, #ff8a7066, transparent 45%), #140f29; background-size: 160% 160%; animation: aurora 12s ease-in-out infinite alternate; align-items: center; }
+.stage > * { width: min(640px, 100%); }
+.stage button, .stage textarea { background: #ffffff14; border-color: #ffffff33; color: #fff; backdrop-filter: blur(12px); }
+.stage .go { background: linear-gradient(120deg, #7c5cff, #ff8a70); border: 0; }
+.stage .drawer { color: #1e1636; }
+.avatar3d { height: min(42dvh, 380px); }
+.lyrics { position: relative; height: 6.6em; overflow: hidden; margin: 0; font: 700 1.5rem/1.6 'Bricolage Grotesque', sans-serif; mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent); }
+.lyrics span { color: #ffffff4d; transition: color .2s, text-shadow .2s; }
+.lyrics .said { color: #ffffffb3; }
+.lyrics .now { color: #fff; text-shadow: 0 0 18px #b9a7ff; }
+.viva progress { height: 8px; appearance: none; border: 0; border-radius: 8px; overflow: hidden; }
+.viva progress::-webkit-progress-bar { background: #eee9ff; }
+.viva progress::-webkit-progress-value { background: linear-gradient(90deg, #7c5cff, #ff8a70); transition: width .4s; }
+.viva:not(.stage) .card { transform-origin: left center; animation: flip .5s ease both; }
+@keyframes aurora { to { background-position: 100% 100%; } }
+@keyframes flip { from { opacity: 0; transform: perspective(900px) rotateY(-22deg) translateX(30px); } }
+@media (prefers-reduced-motion: reduce) { .viva.stage, .viva:not(.stage) .card { animation: none; } }
+
+/* Compact, box options, side panel */
+.viva { max-width: 560px; padding: 14px; gap: 10px; font-size: .95rem; }
+.viva:not(.stage) .card { padding: 18px; gap: 12px; }
+.viva h1 { font-size: 1.35rem; margin: 0; }
+.viva button, .viva input, .viva select, .viva textarea { min-height: 44px; padding: 6px 14px; }
+.viva .card .chips:not(.nav) { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+.viva .card .chips:not(.nav) button { min-height: 60px; }
+.viva .card .avatar3d { height: min(24dvh, 210px); }
+.chips.top { justify-content: space-between; align-items: center; }
+.stage .avatar3d { height: min(32dvh, 320px); }
+.stage .lyrics { height: 4.8em; font-size: 1.15rem; }
+.stage .side { position: fixed; z-index: 30; inset: 0 auto 0 0; width: min(340px, 88vw); padding: 16px; overflow: auto; text-align: left; background: #fff; color: #1e1636; translate: -105% 0; visibility: hidden; transition: translate .35s, visibility .35s; }
+.stage .side.open { translate: 0 0; visibility: visible; }
+.stage .side button { color: #1e1636; border-color: #1e1636; }
+.side dl div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #eee9ff; }
+.side dd { margin: 0; overflow-wrap: anywhere; text-align: right; }
+.viva details { text-align: left; border: 2px solid #1e1636; border-radius: 14px; padding: 10px; }
+
+/* Pause and edit screen */
+.viva.editor { justify-content: flex-start; animation: from-left .35s ease both; }
+.viva.editor .card { transform: none; animation: none; box-shadow: none; }
+.viva h2 { font-size: 1rem; margin: 0; }
+.viva .resume { position: sticky; bottom: 12px; }
+@keyframes from-left { from { opacity: 0; translate: -40px 0; } }
+@media (prefers-reduced-motion: reduce) { .viva.editor { animation: none; } }
+
+/* Stage layouts: call, split, orbit */
+.viva.stage { display: grid; gap: 10px; justify-content: center; align-content: center; grid-template-columns: minmax(0, 640px); }
+.stage > * { width: 100%; min-width: 0; margin: 0; }
+.bar { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.switch { display: flex; gap: 4px; }
+.stage .switch button[aria-pressed='true'] { background: #7c5cff; }
+.talk p:not(.lyrics) { margin: 6px 0; }
+.wave { display: flex; justify-content: center; align-items: center; gap: 4px; height: 28px; }
+.wave i { width: 4px; height: 6px; border-radius: 4px; background: #b9a7ff; }
+.wave.on i { background: #ff8a70; animation: wave .5s ease-in-out infinite alternate; }
+@keyframes wave { to { height: 26px; } }
+.reply textarea { width: 100%; }
+.controls { display: flex; justify-content: center; align-items: center; gap: 8px; }
+.stage .controls button { display: grid; place-items: center; width: 62px; height: 62px; padding: 0; border-radius: 50%; font-size: .7rem; line-height: 1.1; }
+.controls b { font-size: 1.15rem; }
+.stage .controls .mic { width: 78px; height: 78px; background: #ff8a70; color: #1e1636; }
+
+/* Call */
+.call .av { position: relative; border: 1px solid #ffffff26; border-radius: 28px; background: #ffffff0d; }
+.call .av .avatar3d { height: min(40dvh, 380px); }
+.call .talk { text-align: center; }
+
+/* Split */
+@media (min-width: 860px) {
+  .viva.stage.split { grid-template-columns: 400px minmax(0, 620px); grid-template-areas: 'bar bar' 'count talk' 'av talk' 'av reply' 'av controls'; }
+  .split .bar { grid-area: bar; }
+  .split .count { grid-area: count; }
+  .split .av { grid-area: av; align-self: stretch; display: grid; align-items: center; border-radius: 28px; background: #ffffff0d; }
+  .split .av .avatar3d { height: min(52dvh, 440px); }
+  .split .talk { grid-area: talk; padding: 14px; border-radius: 24px; background: #ffffff12; }
+  .split .lyrics { height: 8em; }
+  .split .reply { grid-area: reply; }
+  .split .controls { grid-area: controls; }
+}
+
+/* Orbit */
+.orbit .count { text-align: center; }
+.viva.stage.orbit .av { width: min(36dvh, 320px); aspect-ratio: 1; justify-self: center; padding: 8px; border-radius: 50%; background: conic-gradient(#ff8a70 var(--done), #ffffff26 0); }
+.orbit .av .avatar3d { height: 100%; border-radius: 50%; overflow: hidden; background: #1d1640; }
+.orbit .lyrics { font-size: 1.35rem; }
+@media (prefers-reduced-motion: reduce) { .wave.on i { animation: none; height: 16px; } }
+
+/* Pointer, tooltips, glass, motion */
+button:not(:disabled), select, summary, a, input[type='range'], input[type='file'] { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+.viva button:active:not(:disabled) { scale: .92; }
+.stage .controls button { position: relative; width: 58px; height: 58px; transition: translate .25s cubic-bezier(.3,1.8,.5,1), scale .15s, border-radius .3s; }
+.stage .controls .mic { width: 72px; height: 72px; }
+.stage .controls button:hover:not(:disabled) { translate: 0 -5px; border-radius: 36%; }
+.controls button::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 10px); left: 50%; translate: -50% 6px; padding: 4px 10px; border-radius: 8px; background: #fff; color: #1e1636; font-size: .75rem; white-space: nowrap; opacity: 0; pointer-events: none; transition: .2s; }
+.controls button:hover::after, .controls button:focus-visible::after { opacity: 1; translate: -50% 0; }
+.controls button[aria-busy='true'] b { width: 18px; height: 18px; font-size: 0; border: 3px solid #fff6; border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; }
+.scrollbar { position: fixed; z-index: 60; inset: 0 0 auto; height: 4px; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, #7c5cff, #ff8a70); }
+
+/* Fit the screen */
+.viva.stage { height: 100dvh; overflow-y: auto; align-content: safe center; padding: 10px 14px; gap: 8px; }
+.stage .count { text-align: center; }
+.stage textarea { min-height: 52px; resize: none; }
+.wave { height: 20px; }
+.stage .lyrics { height: 4.8em; font-size: clamp(1rem, 2.6dvh, 1.3rem); }
+.call .av, .talk, .split .av { backdrop-filter: blur(18px); box-shadow: inset 0 1px 0 #ffffff26, 0 20px 50px #0004; }
+.call .av .avatar3d { height: 34dvh; }
+.viva.stage.orbit .av { width: min(32dvh, 300px); }
+.av { position: relative; isolation: isolate; }
+.call .av::before, .split .av::before { content: ''; position: absolute; z-index: -1; inset: 18% 24%; background: linear-gradient(135deg, #7c5cff88, #ff8a7088); filter: blur(24px); animation: morph 9s ease-in-out infinite alternate; }
+@media (min-width: 860px) {
+  .viva.stage.split { grid-template-columns: minmax(0, 420px) minmax(0, 640px); grid-template-areas: 'bar bar' 'av count' 'av talk' 'av reply' 'av controls'; column-gap: 18px; }
+  .split .av { align-self: stretch; }
+  .split .av .avatar3d { height: 100%; min-height: 360px; }
+  .split .talk { display: grid; align-content: center; }
+  .split .lyrics { height: 6.4em; }
+}
+@keyframes spin { to { rotate: 360deg; } }
+@keyframes morph { from { border-radius: 62% 38% 45% 55% / 55% 48% 52% 45%; } to { border-radius: 40% 60% 62% 38% / 42% 62% 38% 58%; rotate: 25deg; } }
+@media (prefers-reduced-motion: reduce) { .av::before { animation: none !important; } }
+
+/* Card deck setup */
+.deck { position: relative; padding-bottom: 20px; }
+.deck::before, .deck::after { content: ''; position: absolute; border-radius: 28px; }
+.deck::before { inset: 24px 34px 0; background: #ff8a70; rotate: 1.5deg; }
+.deck::after { inset: 14px 16px 10px; background: #7c5cff; rotate: -1.2deg; }
+.viva .deck .card { position: relative; z-index: 1; border: 0; box-shadow: 0 24px 50px #1e163626; min-height: 330px; align-content: center; animation: deal .5s cubic-bezier(.3,1.4,.5,1) both; }
+.of { font-size: .8rem; color: #7c5cff; font-weight: 700; }
+.viva .card .chips:not(.nav) { display: flex; flex-wrap: wrap; justify-content: center; }
+.viva .card .chips:not(.nav) button, .viva .card > button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; border: 0; border-radius: 999px; background: #f1edff; box-shadow: inset 0 -3px 0 #d5caff; transition: translate .2s, scale .15s, background .25s; }
+.viva .card .chips:not(.nav) button::before { content: ''; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #7c5cff; transition: .25s; }
+.viva .card .chips:not(.nav) button[aria-pressed='true'] { color: #fff; background: linear-gradient(120deg, #7c5cff, #ff8a70); box-shadow: 0 10px 22px #7c5cff55; }
+.viva .card .chips:not(.nav) button[aria-pressed='true']::before { background: #fff; border-color: #fff; box-shadow: inset 0 0 0 3px #7c5cff; }
+.viva .card input:not([type='range']), .viva .card select, .viva .card textarea { border: 0; background: #f1edff; box-shadow: inset 0 -3px 0 #d5caff; }
+.pager { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.viva .arrow { width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: #1e1636; color: #fff; font-size: 1.3rem; box-shadow: 0 8px 18px #1e163640; }
+.viva .arrow.start { width: auto; padding: 0 22px; border-radius: 999px; font-size: 1rem; background: linear-gradient(120deg, #7c5cff, #ff8a70); }
+.dots { display: flex; }
+.viva .dots button { width: 22px; min-height: 40px; padding: 0; border: 0; background: none; }
+.dots button::before { content: ''; display: block; margin: auto; width: 8px; height: 8px; border-radius: 8px; background: #c9bdf5; transition: .3s; }
+.dots button[aria-current='true']::before { width: 20px; background: #7c5cff; }
+@keyframes deal { from { opacity: 0; transform: translateX(60px) rotate(5deg) scale(.94); } }
+
+/* Waking examiner loader */
+.loader { height: 100dvh; overflow: auto; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 12px; padding: 16px; text-align: center; color: #fff; background: radial-gradient(circle at 50% 35%, #3d2a75, #140f29 70%); }
+.bloom { position: relative; width: min(46dvh, 340px); aspect-ratio: 1; display: grid; place-items: center; }
+.bloom > i { position: absolute; inset: 0; border: 2px solid #b9a7ff55; border-radius: 50%; animation: bloom 3s ease-out infinite; }
+.bloom > i:nth-child(2) { animation-delay: 1s; }
+.bloom > i:nth-child(3) { animation-delay: 2s; }
+.bloom.on > i { border-color: #ff8a70; animation-duration: 1.5s; }
+.bloom .avatar3d { width: 100%; height: 100%; }
+.loader h1 { margin: 0; font-size: 2.4rem; }
+.loader h1 span { color: #ff8a70; }
+.loader .lyrics { width: min(560px, 100%); height: 4.8em; font-size: 1.2rem; }
+.loader progress { width: min(280px, 80%); height: 6px; accent-color: #ff8a70; }
+.loader button { min-height: 50px; padding: 0 28px; border: 0; border-radius: 999px; background: #ff8a70; color: #1e1636; font: inherit; font-weight: 700; cursor: pointer; animation: deal .5s both; }
+.loader a { color: #b9a7ff; min-height: 44px; }
+@keyframes bloom { from { scale: .6; opacity: 1; } to { scale: 1.15; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .bloom > i, .viva .deck .card, .loader button { animation: none !important; } }
+
+.last { border: 0 !important; background: #ffffff14; }
+.last summary { cursor: pointer; }
+
+/* keep the 3D canvas from stretching its own container */
+.avatar3d { position: relative; overflow: hidden; min-width: 0; }
+.avatar3d canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
+.viva .split .av .avatar3d, .split .av .avatar3d { height: min(62dvh, 460px); min-height: 220px; }
+.viva:not(.stage) { justify-content: safe center; }
+
+.modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.viva .modes button { display: grid; justify-items: center; gap: 8px; padding: 28px 18px; border: 0; border-radius: 28px; color: #fff; background: linear-gradient(150deg, #7c5cff, #4b32b8); box-shadow: 0 20px 40px #1e163630; }
+.viva .modes button + button { background: linear-gradient(150deg, #ff8a70, #c9415a); }
+.modes b { font-size: 3rem; }
+.modes strong { font-size: 1.4rem; }
+.checks { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.checks p { width: 100%; }
+.viva .checks button { border-radius: 14px; }
+.lyrics[dir='auto']:dir(rtl) { line-height: 2.1; }
