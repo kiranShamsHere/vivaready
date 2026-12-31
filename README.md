@@ -20,6 +20,16 @@
 
 ---
 
+## 📸 Screenshots
+
+| Home | Setup |
+|---|---|
+| ![Home page](docs/home.png) | ![Card deck setup](docs/setup.png) |
+| **Live viva** | **Results** |
+| ![Live viva](docs/viva.png) | ![Results page](docs/results.png) |
+
+<sub>Viva and results screens use sample data. Refresh them from the **Screenshots** workflow under Actions.</sub>
+
 ## 🎯 The problem
 
 Students often know the answer but freeze in a viva. Reading notes does not train speaking. VivaReady asks questions aloud, listens, follows up and shows what to revise.

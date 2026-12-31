@@ -201,3 +201,7 @@ button:disabled { cursor: not-allowed; }
 .checks p { width: 100%; }
 .viva .checks button { border-radius: 14px; }
 .lyrics[dir='auto']:dir(rtl) { line-height: 2.1; }
+
+/* action buttons are not options: no radio dot, and keep the main one readable */
+.viva .card .chips:not(.nav) button:not([aria-pressed])::before { display: none; }
+.viva .card .chips:not(.nav) button.go { color: #fff; background: linear-gradient(120deg, #7c5cff, #ff8a70); }
